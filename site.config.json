@@ -1,0 +1,29 @@
+{
+  "siteName": "uzura Game Lab",
+  "url": "https://uzura-hh.github.io/",
+  "description": "uzura Game Lab は、ゲームの検証データやツールをまとめている個人のサイトです。いまは『モンスターハンターワイルズ』の狩猟笛を扱っています。",
+  "ogImage": "assets/icon.png?v=8",
+  "ogImageAlt": "uzura Game Lab のアイコン",
+  "twitterSite": "@uzura_hh",
+  "twitterCard": "summary",
+  "locale": "ja_JP",
+  "pages": {
+    "index.html": {
+      "path": "",
+      "title": null
+    },
+    "moves/index.html": {
+      "path": "moves/",
+      "title": "モーションデータベース"
+    },
+    "about/index.html": {
+      "path": "about/",
+      "title": "About"
+    },
+    "404.html": {
+      "path": null,
+      "title": "ページが見つかりません",
+      "noindex": true
+    }
+  }
+}

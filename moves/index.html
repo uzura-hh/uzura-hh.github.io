@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- sync:head -->
+  <title>モーションデータベース | uzura Game Lab</title>
+  <meta name="description" content="uzura Game Lab は、ゲームの検証データやツールをまとめている個人のサイトです。いまは『モンスターハンターワイルズ』の狩猟笛を扱っています。">
+  <link rel="canonical" href="https://uzura-hh.github.io/moves/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="uzura Game Lab">
+  <meta property="og:title" content="モーションデータベース">
+  <meta property="og:description" content="uzura Game Lab は、ゲームの検証データやツールをまとめている個人のサイトです。いまは『モンスターハンターワイルズ』の狩猟笛を扱っています。">
+  <meta property="og:url" content="https://uzura-hh.github.io/moves/">
+  <meta property="og:image" content="https://uzura-hh.github.io/assets/icon.png?v=8">
+  <meta property="og:image:alt" content="uzura Game Lab のアイコン">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@uzura_hh">
+  <!-- /sync:head -->
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=8">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png?v=8">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=8">
+  <link rel="stylesheet" href="../assets/fonts/noto-sans-jp.css?v=1">
+  <link rel="stylesheet" href="../assets/style.css?v=18">
+  <link rel="stylesheet" href="moves.css?v=4">
+</head>
+<body data-root="../" data-page="moves/">
+<main class="wrap wide">
+  <h1>狩猟笛 モーションデータベース</h1>
+  <p class="lead">単発技ごとのモーション値・属性補正・気絶値・減気値の一覧です。見出しを押すと並べ替えられます。</p>
+
+  <div class="mv-tools">
+    <input id="mv-q" class="mv-search" type="search" placeholder="技名で検索（例：重ね掛け）" aria-label="技名で検索">
+    <div id="mv-chips" class="mv-chips" role="group" aria-label="分類で絞り込み"></div>
+  </div>
+  <div class="mv-conds">
+    <label>重ね掛けの旋律
+      <select id="mv-melody">
+        <option value="0">響周波以外</option>
+        <option value="1">響周波【打】</option>
+        <option value="2">響周波【斬】</option>
+        <option value="3">響周波【属性】</option>
+        <option value="4">響周波【異常】</option>
+      </select>
+    </label>
+    <label><input id="mv-mantle" type="checkbox"> 蝕攻の装衣</label>
+    <span id="mv-count" class="mv-count"></span>
+  </div>
+
+  <div class="mv-legend">
+    <span><b class="dyn-sample">金色の太字</b>：上の旋律・装衣の切り替えで、標準（響周波以外・装衣なし）から変わった値（数字に触れると標準の値を表示）</span>
+    <span><span class="chk-sample">※</span>：検証が必要な値</span>
+    <span>全体F：60fps換算の目安（参考）</span>
+    <span id="mv-updated"></span>
+  </div>
+
+  <div id="mv-table"></div>
+
+</main>
+<script src="../assets/site.js?v=11"></script>
+<script src="moves.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+:root {
+  /* 配色C「ナチュラル」（シミュと共通。正本は開発リポジトリ prototype/index.html） */
+  --bg: #ffffff;          /* ページの背景 */
+  --surface: #ffffff;     /* ヘッダーの帯・メニュー・表の面 */
+  --panel: #f7f5f0;       /* 表の見出しなど一段沈んだ面 */
+  --text: #1f2328;
+  --muted: #5f6670;
+  --line: #e2ded5;
+  --accent: #8a5a00;
+  --accent-soft: #f3e7cf;
+  --gold: #c99a3e;
+  --sns: #4f5b4a;
+  --radius: 10px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141110;
+    --surface: #1d1916;
+    --panel: #1d1916;
+    --text: #f2ece4;
+    --muted: #b3a99c;
+    --line: #3a332d;
+    --accent: #d9a441;
+    --accent-soft: #3a2c17;
+    --gold: #d9a441;
+    --sns: #a7b59f;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* 入力欄やボタンも同じフォントにそろえる */
+button, input, select, textarea { font-family: inherit; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP Variable", "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; width: 100%; }
+
+a { color: var(--accent); }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* ヘッダー */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+.header-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 24px; padding-top: 14px; padding-bottom: 14px;
+}
+.site-name { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 4px 22px; font-size: 0.95rem; }
+.site-nav > a, .nav-toggle {
+  color: var(--muted); text-decoration: none; padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.site-nav > a:hover, .nav-toggle:hover { color: var(--text); }
+.site-nav > a[aria-current="page"], .nav-group.is-active > .nav-toggle {
+  color: var(--text); font-weight: 600; border-bottom-color: var(--accent);
+}
+.nav-toggle {
+  font: inherit; background: none; border-top: 0; border-left: 0; border-right: 0;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+}
+.caret {
+  width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform 0.15s;
+}
+.nav-group { position: relative; }
+.nav-sub {
+  display: none; position: absolute; right: 0; top: 100%; z-index: 10;
+  min-width: 210px; padding: 6px; margin-top: 6px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+/* ホバーで開いたメニューへカーソルを移すあいだ閉じないよう、上のすき間を埋める */
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav-sub a {
+  display: block; padding: 8px 12px; border-radius: 6px;
+  color: var(--text); text-decoration: none; white-space: nowrap;
+}
+.nav-sub a:hover { background: var(--panel); }
+.nav-sub a[aria-current="page"] { font-weight: 600; color: var(--accent); }
+.nav-group.is-open .nav-sub { display: block; }
+.nav-group.is-open .caret { transform: translateY(1px) rotate(225deg); }
+@media (hover: hover) {
+  .nav-group:hover .nav-sub, .nav-group:focus-within .nav-sub { display: block; }
+  .nav-group:hover .caret { transform: translateY(1px) rotate(225deg); }
+}
+
+/* 本文 */
+h1 { font-size: 1.6rem; margin: 36px 0 8px; line-height: 1.4; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+.lead { color: var(--muted); margin: 0 0 24px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* トップ：アイコンとSNSだけを画面の中ほどに */
+/* 音符の星空を置いたページ（TOP・About）は背景を生成り色に、音符を金に */
+body:has(.sky) { background: var(--panel); }
+
+main.home { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+
+/* TOPの背景（星空のように散らした音符） */
+.sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+/* 文章の多いページでは音符を控えめに */
+.sky.soft { opacity: 0.6; }
+body:has(.sky) main { position: relative; z-index: 1; }
+.sky .star, .sky .dot {
+  position: absolute; opacity: var(--op);
+  animation: twinkle ease-in-out infinite alternate;
+}
+.sky .star { color: var(--gold); transform: rotate(var(--rot)); }
+.sky .star svg { width: 100%; height: 100%; fill: currentColor; display: block; }
+.sky .dot { border-radius: 50%; background: var(--muted); }
+@keyframes twinkle { from { opacity: var(--op); } to { opacity: calc(var(--op) * 0.25); } }
+@media (prefers-reduced-motion: reduce) { .sky .star, .sky .dot { animation: none; } }
+.site-header { position: relative; z-index: 2; }
+
+/* トップのアイコン */
+.hero { display: flex; flex-direction: column; align-items: center; margin: 0 0 8vh; }
+.sns { display: flex; align-items: center; gap: 22px; margin: 12px 0 0; }
+.sns a { color: var(--sns); display: inline-flex; padding: 4px; border-radius: 6px; transition: opacity 0.15s; }
+.sns a:hover { opacity: 0.7; }
+.sns svg { fill: currentColor; display: block; }
+.hero img { width: 140px; height: 140px; }
+
+/* About */
+.about-sns { display: flex; gap: 18px; padding: 0; margin: 0; list-style: none; }
+.about-sns a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.about-sns svg { width: 18px; height: 18px; fill: var(--sns); }
+
+/* お知らせ枠 */
+.notice {
+  background: var(--accent-soft); border-radius: var(--radius);
+  padding: 14px 18px; margin: 16px 0; font-size: 0.93rem;
+}
+
+/* 表 */
+.table-meta { color: var(--muted); font-size: 0.85rem; margin: 0 0 6px; }
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+thead th { background: var(--panel); position: sticky; top: 0; font-weight: 600; }
+tbody tr:last-child td { border-bottom: none; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); padding: 24px; text-align: center; background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); }
+
+@media (max-width: 600px) {
+  .header-inner { flex-wrap: nowrap; }
+  .site-nav { gap: 16px; }
+  .nav-sub { right: -20px; }
+  .hero img { width: 110px; height: 110px; }
+  h1 { font-size: 1.35rem; margin-top: 24px; }
+}

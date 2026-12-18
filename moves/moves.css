@@ -1,0 +1,71 @@
+/* モーションデータベース専用（サイト共通の style.css は変えない） */
+.wrap.wide { max-width: 1280px; }
+.lead { color: var(--muted); font-size: 0.93rem; margin-top: 0; }
+
+.mv-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 14px 0 10px; }
+.mv-search {
+  flex: 1 1 220px; min-width: 0; max-width: 340px;
+  padding: 8px 14px; border: 1px solid var(--line); border-radius: 20px;
+  background: var(--surface); color: var(--text); font-size: 0.93rem;
+}
+.mv-search:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+.mv-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.mv-chip {
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  border-radius: 20px; padding: 4px 12px; font-size: 0.85rem; cursor: pointer;
+}
+.mv-chip[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+.mv-conds { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+.mv-conds select {
+  margin-left: 6px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--text); font-size: 0.88rem;
+}
+.mv-conds label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.mv-conds input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+.mv-count { margin-left: auto; }
+
+.mv-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.8rem; color: var(--muted); margin: 0 0 10px; }
+.dyn-sample { color: var(--accent); }
+.chk-sample { color: #b3541e; }
+
+#mv-table table { font-size: 0.88rem; }
+#mv-table th, #mv-table td { padding: 7px 10px; }
+#mv-table thead tr.grp th { font-size: 0.75rem; color: var(--muted); font-weight: 600; text-align: center; padding: 4px 10px; border-bottom: none; }
+#mv-table thead tr.grp th.g { border-left: 1px solid var(--line); }
+#mv-table thead th.sort { cursor: pointer; user-select: none; }
+#mv-table thead th.sort:hover { color: var(--accent); }
+#mv-table thead th .arw { display: inline-block; width: 0.8em; color: var(--accent); font-size: 0.75em; }
+#mv-table td.gl, #mv-table th.gl { border-left: 1px solid var(--line); }
+#mv-table tbody tr:hover td { background: var(--panel); }
+#mv-table td.zero { color: var(--line); }
+#mv-table td.dyn { color: var(--accent); font-weight: 600; }
+#mv-table td.chk::after { content: "※"; color: #b3541e; font-size: 0.75em; margin-left: 2px; vertical-align: super; }
+#mv-table .cat { display: inline-block; font-size: 0.72rem; padding: 0 8px; border-radius: 10px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+#mv-table td.note { color: var(--muted); font-size: 0.8rem; }
+#mv-table .sub { font-size: 0.72rem; color: var(--muted); margin-left: 2px; }
+
+/* 技名の列は横スクロールしても左に残す */
+#mv-table th.move, #mv-table td.move { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+#mv-table thead th.move { background: var(--panel); z-index: 2; }
+#mv-table tbody tr:hover td.move { background: var(--panel); }
+
+@media (prefers-color-scheme: dark) {
+  #mv-table td.chk::after { color: #e39a6b; }
+}
+
+@media (max-width: 600px) {
+  .mv-search { max-width: none; flex-basis: 100%; }
+  .mv-chips { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; }
+  .mv-chip { flex: none; }
+  .mv-count { margin-left: 0; width: 100%; }
+  #mv-table table { font-size: 0.82rem; }
+  #mv-table th, #mv-table td { padding: 6px 8px; }
+  #mv-table td.move { min-width: 8.5em; max-width: 10em; white-space: normal; line-height: 1.35; font-size: 0.8rem; }
+  .lead { font-size: 0.85rem; }
+  #mv-table td.move .cat { display: none; }
+}
+
+/* 全体Fは参考なので控えめに */
+#mv-table td.faint, #mv-table th.faint { color: var(--muted); font-weight: 400; }
+#mv-table td.faint.dyn { color: var(--accent); font-weight: 600; }
