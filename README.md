@@ -8,9 +8,9 @@ GitHub Pages で公開する静的サイトです。ビルドは不要で、フ�
 | パス | 中身 |
 | --- | --- |
 | `index.html` | トップページ（アイコンとSNSだけ） |
-| `simulator/` | 装備シミュレーター（開発用リポジトリで作る生成物。直接編集しない） |
+| `simulator/` | DPS Simulator（開発用リポジトリで作る生成物。直接編集しない） |
 | `about/` | About（注意書き・SNS） |
-| `moves/` | モーションデータベース（モーション値・フレーム数の表）（`data/moves.json` を表示） |
+| `moves/` | Motion Database（モーション値・フレーム数の表）（`data/moves.json` を表示） |
 | `assets/site.js` | サイト名、メニュー（MHWildsの下に開く）、表の描画 |
 | `assets/fonts/` | Noto Sans JP（SIL OFL 1.1、Fontsource版を同梱。文字の範囲ごとに分かれていて、ページに出る文字のぶんだけ読み込まれる） |
 | `assets/style.css` | 共通の見た目（ダークモード対応） |
@@ -30,7 +30,7 @@ GitHub Pages で公開する静的サイトです。ビルドは不要で、フ�
 
 フレーム数を入れる行は、動画のfpsと計測方法も必ず入れます。
 
-## 装備シミュレーターの更新
+## DPS Simulatorの更新
 
 `simulator/index.html` は開発用の非公開リポジトリ（uzura-hh/mhwilds-hh-sim）の `npm run build:site` で作るファイルです。ここでは直接編集せず、向こうで直して作り直したものをコピーします。ファイル先頭のコメントに元の commit が入っています。共通ファイルの `?v=` を上げたときは、向こうの `prototype/site.mjs` の版も合わせてから作り直します。
 
