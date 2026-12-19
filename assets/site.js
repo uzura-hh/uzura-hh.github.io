@@ -10,7 +10,7 @@ const MENU = [
   {
     label: "MHWilds",
     children: [
-      { href: "simulator/", label: "DPS Simulator" },
+      { href: "simulator/", label: "Build Simulator" },
       { href: "moves/", label: "Motion Database" },
     ],
   },
