@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 生成物：開発用リポジトリの npm run build:site で作成（ee503c1）。このファイルは直接編集しない -->
+<!-- 生成物：開発用リポジトリの npm run build:site で作成（b80e881）。このファイルは直接編集しない -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -63,7 +63,8 @@ a{color:var(--gold-ink);text-decoration:underline;text-decoration-thickness:1px;
 :focus-visible{outline:4px solid var(--focus-ring);outline-offset:2px;border-radius:4px;box-shadow:0 0 0 2px var(--focus-glow)}
 header{background:var(--band);color:var(--ink);border-bottom:1px solid var(--line);padding:var(--s4) max(4vw,16px)}
 header h1:not(:has(.logo))::before{content:"♪";color:var(--key);margin-right:-4px}
-header h1{display:flex;align-items:center;gap:12px;margin:0;flex:1;font-size:clamp(19px,4.8vw,36px);line-height:1.4;letter-spacing:.01em;font-weight:700}
+header h1{display:flex;align-items:center;gap:12px;margin:0;flex:1;font-size:1.6rem;line-height:1.4;letter-spacing:.01em;font-weight:700}
+@media(max-width:600px){header h1{font-size:1.35rem}}
 header p{margin:var(--s1) 0 0;color:var(--mute);font-size:16px;line-height:1.7}
 main{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:1440px;margin:0 auto}
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
@@ -107,10 +108,10 @@ button:disabled{color:var(--mute);border-color:var(--line);cursor:not-allowed}
 #error{color:var(--err);font-weight:700;min-height:1em}
 .hero{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:flex-end;border-bottom:3px solid var(--rule);padding-bottom:var(--s3)}
 .hero .big dt{font-size:16px;color:var(--mute)}
-.hero .big dd{margin:0;font-size:clamp(44px,7vw,64px);font-weight:700;line-height:1.2;color:var(--key)}
+.hero .big dd{margin:0;font-size:clamp(36px,5.5vw,48px);font-weight:700;line-height:1.2;color:var(--key)}
 #figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s2) var(--s4);margin:0;flex:1}
 #figs dt{font-size:14px;color:var(--mute)}#figs dd{margin:0;font-size:22px;font-weight:700}#figs small{font-size:14px;color:var(--mute);font-weight:400}
-h2{font-size:24px;line-height:1.5;margin:var(--s5) 0 var(--s2)}
+h2{font-size:20px;line-height:1.5;margin:var(--s5) 0 var(--s2)}
 h3{font-size:16px;line-height:1.7;margin:var(--s3) 0 var(--s1);color:var(--mute);font-weight:700}
 .note{font-size:16px;color:var(--mute);margin:0 0 var(--s3)}
 ol{list-style:none;margin:0;padding:0}
@@ -183,8 +184,8 @@ progress{width:100%;height:8px;accent-color:var(--key)}
 .build{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 2px 10px light-dark(#00000010,#0006);margin:var(--s3) 0;overflow:hidden}
 .build.first{border:2px solid var(--key)}
 .build header{display:flex;flex-wrap:nowrap;align-items:baseline;gap:var(--s1) var(--s3);padding:12px var(--s3);background:var(--panel);color:var(--ink)}
-.rank{font-weight:700;font-size:24px;color:var(--key)}
-.total{font-size:clamp(28px,4vw,36px);font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
+.rank{font-weight:700;font-size:20px;color:var(--key)}
+.total{font-size:clamp(24px,3.4vw,28px);font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums}
 .diff{font-size:16px;color:var(--mute);white-space:nowrap;flex-shrink:0}.total,.rank{flex-shrink:0}.figs{font-size:16px;margin-left:auto}
 .build .body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--s2) var(--s5);padding:var(--s2) var(--s3) var(--s3)}
 .build table th{text-align:left;width:3em;color:var(--mute);font-weight:400}
@@ -235,7 +236,7 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 dialog.sheet{width:min(720px,calc(100vw - 32px));max-height:calc(100dvh - 48px);padding:0;border:1px solid var(--field);border-radius:var(--r-lg);background:var(--bg);color:var(--ink);box-shadow:0 8px 32px #0006}
 dialog.sheet::backdrop{background:#000a}
 .sheet-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s3) var(--s4);background:var(--panel);border-bottom:1px solid var(--line)}
-.sheet-head h2{margin:0;font-size:24px}.sheet-head .close{margin:0}
+.sheet-head h2{margin:0;font-size:20px}.sheet-head .close{margin:0}
 .sheet-body{padding:var(--s2) var(--s4) var(--s5)}
 .sheet-body h3{color:var(--ink);font-size:18px;margin:var(--s4) 0 var(--s1)}.sheet-body p,.sheet-body li{margin:0 0 var(--s2)}
 .sheet-body ul{padding-left:1.4em;margin:0}
